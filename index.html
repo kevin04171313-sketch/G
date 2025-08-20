@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심리 카드 포스</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; margin:0; background:#fff; }
+  h1 { margin-bottom: 20px; }
+  #cardSelector { display: none; margin-top: 20px; }
+  select { font-size: 18px; padding: 10px; margin: 5px; }
+  #result { font-size: 20px; margin-top: 30px; color: #333; line-height:1.6; font-weight:bold; white-space:pre-line; }
+</style>
+</head>
+<body>
+
+<h1>심리 카드 포스</h1>
+
+<div id="cardSelector">
+  <label for="cardSelect">카드를 선택하세요:</label>
+  <select id="cardSelect">
+    <option value="" disabled selected hidden>여기서 선택</option>
+    <script>
+      const suits=["♠","♥","♦","♣"];
+      const values=["A",2,3,4,5,6,7,8,9,10,"J","Q","K"];
+      let count=1;
+      for(let s=0;s<4;s++){
+        for(let v=0;v<13;v++){
+          document.write('<option value="card'+count+'">'+values[v]+suits[s]+'</option>');
+          count++;
+        }
+      }
+    </script>
+  </select>
+</div>
+
+<div id="result"></div>
+
+<script>
+let tapCount = 0;
+let lastTap = 0;
+
+// 3번 빠른 클릭/터치로 카드 선택창 열기
+function handleTap(e) {
+    const now = new Date().getTime();
+    if(now - lastTap < 400){ tapCount++; }
+    else { tapCount = 1; }
+    lastTap = now;
+    if(tapCount === 3){
+        document.getElementById('cardSelector').style.display='block';
+        tapCount=0;
+    }
+}
+document.body.addEventListener('touchend', handleTap);
+document.body.addEventListener('click', handleTap);
+
+// 카드 선택 즉시 창 닫힘 + 심리 메시지 표시
+document.getElementById('cardSelect').addEventListener('change', function(){
+    const card=this.value;
+    document.getElementById('cardSelector').style.display='none';
+    document.getElementById('result').innerText=psychMessage[card] || "마음속에 자연스럽게 떠오르는 것을 느껴보세요.";
+});
+
+// 52장 카드 심리 메시지 (문양별 의미 정확히 반영, J=11, Q=12, K=13)
+const psychMessage = {
+"card1":"처음 한 걸음, 마음속 나무가 살짝 흔들립니다.",
+"card2":"두 번의 나무가 은근히 마음속에서 느껴집니다.",
+"card3":"세 번의 나무가 부드럽게 퍼집니다.",
+"card4":"네 번의 나무가 마음속에서 스며듭니다.",
+"card5":"다섯 번의 나무가 살짝 흔들리는 것을 떠올려보세요.",
+"card6":"여섯 번의 나무가 마음속에서 부드럽게 퍼집니다.",
+"card7":"일곱 번의 나무가 조용히 흔들립니다.",
+"card8":"여덟 번의 나무가 마음속에서 퍼집니다.",
+"card9":"아홉 번의 나무가 마음속에서 느껴집니다.",
+"card10":"열 번의 나무가 은근히 마음속에서 스며듭니다.",
+"card11":"11번의 나무가 마음속에서 퍼집니다.",
+"card12":"12번의 나무가 마음속에서 스며듭니다.",
+"card13":"13번의 나무가 마음속에서 느껴집니다.",
+"card14":"처음 한 번의 사랑이 마음속에서 부드럽게 퍼집니다.",
+"card15":"두 번의 사랑이 은근히 마음속에서 느껴집니다.",
+"card16":"세 번의 사랑이 마음속에서 퍼집니다.",
+"card17":"네 번의 사랑이 마음속에서 스며듭니다.",
+"card18":"다섯 번의 사랑이 부드럽게 마음속에 느껴집니다.",
+"card19":"여섯 번의 사랑이 마음속에서 퍼집니다.",
+"card20":"일곱 번의 사랑이 은근히 스며듭니다.",
+"card21":"여덟 번의 사랑이 마음속에서 느껴집니다.",
+"card22":"아홉 번의 사랑이 마음속에서 퍼집니다.",
+"card23":"열 번의 사랑이 부드럽게 마음속에 스며듭니다.",
+"card24":"11번의 사랑이 마음속에서 퍼집니다.",
+"card25":"12번의 사랑이 마음속에서 느껴집니다.",
+"card26":"13번의 사랑이 마음속에서 부드럽게 스며듭니다.",
+"card27":"처음 한 번의 돈이 마음속에서 흐릅니다.",
+"card28":"두 번의 돈이 은근히 마음속에 퍼집니다.",
+"card29":"세 번의 돈이 마음속에서 부드럽게 흐릅니다.",
+"card30":"네 번의 돈이 마음속에서 퍼집니다.",
+"card31":"다섯 번의 돈이 마음속에서 스며듭니다.",
+"card32":"여섯 번의 돈이 마음속에서 부드럽게 퍼집니다.",
+"card33":"일곱 번의 돈이 마음속에서 느껴집니다.",
+"card34":"여덟 번의 돈이 마음속에서 퍼집니다.",
+"card35":"아홉 번의 돈이 마음속에서 흐릅니다.",
+"card36":"열 번의 돈이 마음속에서 부드럽게 퍼집니다.",
+"card37":"11번의 돈이 마음속에서 퍼집니다.",
+"card38":"12번의 돈이 마음속에서 흐릅니다.",
+"card39":"13번의 돈이 마음속에서 부드럽게 스며듭니다.",
+"card40":"처음 한 번의 행복이 마음속에서 퍼집니다.",
+"card41":"두 번의 행복이 부드럽게 마음속에서 느껴집니다.",
+"card42":"세 번의 행복이 마음속에서 퍼집니다.",
+"card43":"네 번의 행복이 마음속에서 스며듭니다.",
+"card44":"다섯 번의 행복이 마음속에서 부드럽게 퍼집니다.",
+"card45":"여섯 번의 행복이 마음속에서 느껴집니다.",
+"card46":"일곱 번의 행복이 마음속에서 퍼집니다.",
+"card47":"여덟 번의 행복이 마음속에서 부드럽게 스며듭니다.",
+"card48":"아홉 번의 행복이 마음속에서 느껴집니다.",
+"card49":"열 번의 행복이 마음속에서 퍼집니다.",
+"card50":"11번의 행복이 마음속에서 부드럽게 흐릅니다.",
+"card51":"12번의 행복이 마음속에서 퍼집니다.",
+"card52":"13번의 행복이 마음속에서 부드럽게 스며듭니다."
+};
+</script>
+
+</body>
+</html>
